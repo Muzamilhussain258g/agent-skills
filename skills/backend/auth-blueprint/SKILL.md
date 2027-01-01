@@ -14,6 +14,14 @@ When invoked, implement the requested scope in the target repository and verify 
 3. Build a small access matrix covering operation, identity requirement, allowed roles, resource scope and returned fields. Derive permissions from existing business rules. Default new accounts to the least privileged member role. Leave uncertain privileges denied and report them. Never infer administrator access from registration order or a client field.
 4. For an empty project use the defaults below. Follow the target runtime and project conventions. Ask only if a missing decision blocks implementation or changes an existing trust boundary. Do not require the user to restate these flows.
 
+## Choose current, compatible libraries and features
+
+1. Inspect the project's runtime, framework, package manifests, lockfiles, peer dependencies, CI and deployment targets. Record the versions actually in use and any support constraints.
+2. Before selecting or upgrading a library, browse the official release notes, compatibility matrix and security advisories. Check the official package registry for the latest stable release. When an API, default or behavior is uncertain, open the official documentation for the exact version you will use. Check migration guides for breaking changes. Never rely on a search snippet or assume the latest documentation matches the installed version.
+3. Prefer the latest stable, supported library version compatible with the project. Use its newest relevant stable features when they improve security, maintainability or correctness. For example, confirm that a new session API supports the deployed runtime and preserves revocation behavior before adopting it. Avoid deprecated APIs and preview features by default.
+4. Keep changes within the task. Reuse a suitable existing library and update it when needed. If the newest release requires an unrelated platform migration, choose the newest supported compatible release and explain the constraint. If no safe compatible release exists, flag the blocker and propose a migration. Do not silently select a vulnerable version.
+5. Use the project's package manager, update the lockfile where applicable and review the dependency diff. Run compatibility checks, the build and affected authentication tests. Report the versions chosen, reasons for any constraints, links to the official sources consulted and remaining uncertainty. If browsing is unavailable, use installed documentation and local checks, and identify what you could not verify before claiming a version is current.
+
 ## Separate responsibilities
 
 Keep these boundaries even when several live in one file.
